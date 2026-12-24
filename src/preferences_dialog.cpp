@@ -402,6 +402,17 @@ void PreferencesDialog::buildGeneral() {
                          settings->value("Settings/keepAwake", true).toBool(),
                          tr("sleep power standby"));
 
+  mLanguage = new QComboBox;
+  mLanguage->addItem(QStringLiteral("\u0e44\u0e17\u0e22 (Thai)"), QStringLiteral("th"));
+  mLanguage->addItem(QStringLiteral("English"), QStringLiteral("en"));
+  const QString curLang =
+      settings->value("Settings/language", QStringLiteral("th")).toString().trimmed().toLower();
+  const int langIdx = mLanguage->findData(curLang);
+  mLanguage->setCurrentIndex(langIdx >= 0 ? langIdx : 0);
+  row(card, "settings", tr("Language"),
+      tr("Takes effect after restarting Rclone Explorer."), mLanguage,
+      tr("language locale thai english"));
+
   card = section(page, tr("Folders"));
   mDownloadDir = pathRow(card, "download", tr("Download to"),
                          tr("Suggested in the download window."),
@@ -1089,6 +1100,9 @@ bool PreferencesDialog::getStartAtLogin() const {
 bool PreferencesDialog::getNotifyFinishedTransfers() const { return mNotify->isChecked(); }
 bool PreferencesDialog::getPlaySounds() const { return mSounds->isChecked(); }
 bool PreferencesDialog::getKeepAwake() const { return mKeepAwake->isChecked(); }
+QString PreferencesDialog::getLanguage() const {
+  return mLanguage ? mLanguage->currentData().toString() : QStringLiteral("th");
+}
 
 bool PreferencesDialog::getShowFolderIcons() const { return mFolderIcons->isChecked(); }
 bool PreferencesDialog::getShowFileIcons() const { return mFileIcons->isChecked(); }

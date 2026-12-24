@@ -75,6 +75,10 @@ Copy-Item icons\remotes\*.png "$dir\icons\remotes\"
 Copy-Item docs\remote-icons.md "$dir\icons\remotes\README.md"
 New-Item -ItemType Directory -Force "$dir\docs" | Out-Null
 Copy-Item README.md, LICENSE, CHANGELOG.md, docs\Rclone-Explorer-Guide.pdf, docs\Icon-licenses.txt "$dir\docs\"
+if (Test-Path translations) {
+  New-Item -ItemType Directory -Force "$dir\translations" | Out-Null
+  Copy-Item translations\*.json "$dir\translations\"
+}
 
 # Smoke test of the packaged folder: the app must start with this
 # layout (platform plugin via qt.conf, image formats, TLS).

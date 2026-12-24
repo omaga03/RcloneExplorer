@@ -158,6 +158,7 @@ MainWindow::MainWindow() {
       settings->setValue("Mount/readOnly", dialog.getMountReadOnly());
       settings->setValue("Settings/playSounds", dialog.getPlaySounds());
       settings->setValue("Settings/keepAwake", dialog.getKeepAwake());
+      settings->setValue("Settings/language", dialog.getLanguage());
 
       settings->setValue("Settings/showFolderIcons",
                          dialog.getShowFolderIcons());

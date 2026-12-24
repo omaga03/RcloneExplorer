@@ -80,6 +80,22 @@ int main(int argc, char *argv[]) {
     return (platform && images && tls && fonts) ? 0 : 1;
   }
 
+  // Optional external UI translation file (e.g. translations/th.json).
+  // Kept after --selftest and absent from ctest build dir so tests stay English.
+  const QString lang = GetSettings()
+                           ->value(QStringLiteral("Settings/language"), QStringLiteral("th"))
+                           .toString()
+                           .trimmed()
+                           .toLower();
+  if (lang != QStringLiteral("en")) {
+    static FileTranslator fileTranslator;
+    const QString path = QCoreApplication::applicationDirPath() +
+                         QStringLiteral("/translations/") + lang + QStringLiteral(".json");
+    if (QFile::exists(path) && fileTranslator.loadJsonFile(path)) {
+      app.installTranslator(&fileTranslator);
+    }
+  }
+
 // initialize SSL libraries
 // see: https://github.com/linuxdeploy/linuxdeploy-plugin-qt/issues/57
 #if defined(Q_OS_LINUX)

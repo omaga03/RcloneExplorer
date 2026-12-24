@@ -38,6 +38,7 @@ public:
   bool getNotifyFinishedTransfers() const;
   bool getPlaySounds() const;
   bool getKeepAwake() const;
+  QString getLanguage() const;
 
   bool getShowFolderIcons() const;
   bool getShowFileIcons() const;
@@ -117,6 +118,7 @@ private:
   // General
   QAbstractButton *mStartAtLogin = nullptr, *mAlwaysTray = nullptr,
                   *mCloseToTray = nullptr, *mKeepAwake = nullptr;
+  QComboBox *mLanguage = nullptr;
   QLineEdit *mDownloadDir = nullptr, *mUploadDir = nullptr, *mStream = nullptr;
   // Appearance
   QButtonGroup *mTheme = nullptr, *mIconStyle = nullptr;
