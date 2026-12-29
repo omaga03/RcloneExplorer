@@ -87,6 +87,12 @@ int main(int argc, char *argv[]) {
                            .toString()
                            .trimmed()
                            .toLower();
+  // Force Western Arabic digits (0-9): on Windows with th-TH regional settings,
+  // QLocale::system() picks up LOCALE_SNATIVEDIGITS even when digit substitution
+  // is disabled. Using an explicit CLDR locale ensures Arabic digits everywhere.
+  QLocale::setDefault(lang == QStringLiteral("en")
+                          ? QLocale(QStringLiteral("en_US"))
+                          : QLocale(QStringLiteral("th_TH")));
   if (lang != QStringLiteral("en")) {
     static FileTranslator fileTranslator;
     const QString path = QCoreApplication::applicationDirPath() +
